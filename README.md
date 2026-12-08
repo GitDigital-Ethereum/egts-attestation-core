@@ -1,3 +1,181 @@
+# EGTS Attestation Core
+
+The core smart contracts for the Ethereum Attestation Service (EAS) – a free and open protocol for on‑chain attestations on EVM‑compatible blockchains.
+
+https://img.shields.io/badge/License-MIT-yellow.svg
+https://img.shields.io/badge/GitHub-GitDigital--Ethereum%2Fegts--attestation--core-blue
+
+---
+
+## 📖 Introduction
+
+The Ethereum Attestation Service (EAS) is a generalized protocol that allows anyone to register a schema for their particular use case and then make attestations following that schema. Schemas are registered using the SchemaRegistry.sol contract, and attestations are made using the EAS.sol contract. A resolver contract is also provided for advanced use cases such as on‑chain verification and attaching payments to attestations.
+
+On‑chain attestations enable a powerful new range of web3 applications, including:
+
+· Identity
+· Trust Scores
+· Goodness Scores
+· Credit Scores
+· Clout
+· Land Registries
+· Social Networks
+· Portable Trust Layers
+· Retroactive Public Goods Funding
+· KYC Services
+· Uncollateralized Lending / Borrowing
+· Voting
+· Oracles
+· Likes/Dislikes
+· Content Filtering
+· …and many more
+
+---
+
+## ✨ Features
+
+· Schema Registry – Register and manage custom attestation schemas on‑chain.
+· EAS Core Contract – Create, revoke, and query attestations.
+· Resolver Support – Extend attestations with custom on‑chain verification and payment logic.
+· Multi‑Chain Deployments – Pre‑deployed contract addresses for numerous mainnets and testnets (see Deployments).
+· TypeScript SDK – A companion SDK is available for developers.
+· Full Test Coverage – The protocol maintains 100% statement, branch, function, and line coverage.
+
+---
+
+### 🛠 Tech Stack
+
+Layer Technology
+Smart Contracts Solidity
+Core Contracts EAS.sol, SchemaRegistry.sol, resolver contracts
+Package Manager pnpm
+Testing pnpm test (unit tests)
+Coverage 100% statements, branches, functions, and lines
+
+---
+
+###### 📋 Prerequisites
+
+· Node.js (version compatible with the project – check the package.json in the repository)
+· pnpm – Install via npm install -g pnpm
+
+---
+
+##### 🚀 Installation
+
+The core contracts are available as an npm package. You can add them directly to your project:
+
+```bash
+pnpm add @ethereum-attestation-service/eas-contracts
+```
+
+Alternatively, you can clone this repository for local development:
+
+```bash
+git clone https://github.com/GitDigital-Ethereum/egts-attestation-core.git
+cd egts-attestation-core
+pnpm install
+```
+
+---
+
+### 🧪 Testing
+
+The repository includes a comprehensive test suite. You can run the full suite with:
+
+```bash
+pnpm test
+```
+
+Test Coverage (as of 2023‑10‑31):
+
+· 100% Statements (350/350)
+· 100% Branches (172/172)
+· 100% Functions (120/120)
+· 100% Lines (491/491)
+
+---
+
+#### 🌐 Deployments
+
+The core contracts are deployed on many EVM‑compatible networks. You can import and use the addresses directly in your code via the @ethereum-attestation-service/eas-contracts/deployments artifacts, or refer to the table below for a selection of live deployments.
+
+Network Contract Address
+Ethereum (v0.26) EAS 0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587
+ SchemaRegistry 0xA7b39296258348C78294F95B872b282326A97BDF
+Optimism (v1.0.1) EAS 0x4200000000000000000000000000000000000021
+ SchemaRegistry 0x4200000000000000000000000000000000000020
+Base (v1.0.1) EAS 0x4200000000000000000000000000000000000021
+ SchemaRegistry 0x4200000000000000000000000000000000000020
+Arbitrum One (v0.26) EAS 0xbD75f629A22Dc1ceD33dDA0b68c546A1c035c458
+ SchemaRegistry 0xA310da9c5B885E7fb3fbA9D66E9Ba6Df512b78eB
+Polygon (v1.3.0) EAS 0x5E634ef5355f45A855d02D66eCD687b1502AF790
+ SchemaRegistry 0x7876EEF51A891E737AF8ba5A5E0f0Fd29073D5a7
+Scroll (v1.3.0) EAS 0xC47300428b6AD2c7D03BB76D05A176058b47E6B0
+ SchemaRegistry 0xD2CDF46556543316e7D34e8eDc4624e2bB95e3B6
+zkSync EAS 0x21d8d4eE83b80bc0Cc0f2B7df3117Cf212d02901
+ SchemaRegistry 0xB8566376dFe68B76FA985D5448cc2FbD578412a2
+Celo (v1.3.0) EAS 0x72E1d8ccf5299fb36fEfD8CC4394B8ef7e98Af92
+ SchemaRegistry 0x5ece93bE4BDCF293Ed61FA78698B594F2135AF34
+Soneium (v1.4.1‑beta.1) EAS 0x4200000000000000000000000000000000000021
+ SchemaRegistry 0x4200000000000000000000000000000000000020
+Ink (v1.4.1‑beta.1) EAS 0x4200000000000000000000000000000000000021
+ SchemaRegistry 0x4200000000000000000000000000000000000020
+
+Note: This is a representative sample. The repository contains deployment artifacts for many more networks, including Arbitrum Nova, Telos, Linea Goerli, Hyperliquid Testnet, and various testnets. All deployment JSON files (including ABIs) are available in the deployments/ directory.
+
+---
+
+###### 📂 Project Structure (Overview)
+
+```
+egts-attestation-core/
+├── contracts/            # Solidity source files (EAS.sol, SchemaRegistry.sol, resolvers, etc.)
+├── deployments/          # Network-specific deployment artifacts (JSON with ABI and address)
+├── test/                 # Unit tests
+├── package.json
+└── README.md
+```
+
+The exact directory layout may vary. Refer to the repository for the most up‑to‑date structure.
+
+---
+
+##### 🤝 Contributing
+
+Contributions are welcome! If you find a bug or have an idea for improvement:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a Pull Request.
+
+Please ensure your code passes linting and tests before submitting.
+
+---
+
+### 📄 License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+---
+
+#### 🙏 Acknowledgments
+
+· The original Ethereum Attestation Service team for building the core protocol.
+· All contributors to the EAS ecosystem.
+
+---
+
+### 📚 Resources
+
+· Official EAS Documentation: https://docs.attest.org
+· EAS Contracts Repository: https://github.com/ethereum-attestation-service/eas-contracts
+· EAS SDK: https://github.com/ethereum-attestation-service/eas-sdk
+
+
+
+
 # Ethereum Attestation Service
 
 [![Docs](https://img.shields.io/badge/docs-%F0%9F%93%84-blue)](https://eas.eth.link)
